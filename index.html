@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="A lightweight randomizer app with animated coin flip, dice roll, random number, and random picker tools." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Randomizer</title>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Simple • Tres Randomizer</p>
+      <h1>Randomizer</h1>
+      <p class="subtitle">Flip coins, roll dice, pick numbers, and choose random items.</p>
+    </section>
+
+    <section class="tabs" aria-label="Randomizer tools">
+      <button class="tab active" data-tab="coin">Coin</button>
+      <button class="tab" data-tab="dice">Dice</button>
+      <button class="tab" data-tab="number">Number</button>
+      <button class="tab" data-tab="picker">Picker</button>
+    </section>
+
+    <section class="panel active" id="coin-panel">
+      <div class="panel-head">
+        <h2>Coin Flip</h2>
+        <label class="duration-control">
+          Landing Time
+          <span><strong id="coin-duration-label">1.2</strong>s</span>
+          <input id="coin-duration" type="range" min="0.5" max="5" step="0.1" value="1.2" />
+        </label>
+      </div>
+
+      <div class="result-card coin-stage" aria-live="polite">
+        <div class="coin-shadow" id="coin-shadow"></div>
+        <div class="coin-object" id="coin-object">
+          <div class="coin-face coin-front">
+            <span>H</span>
+          </div>
+          <div class="coin-face coin-back">
+            <span>T</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="big-label" id="coin-result">Ready</p>
+      <button class="primary-btn" id="flip-coin">Toss Coin</button>
+      <p class="hint">Change the landing time to make the toss faster or slower.</p>
+    </section>
+
+    <section class="panel" id="dice-panel">
+      <div class="panel-head">
+        <h2>Dice Roll</h2>
+        <label class="duration-control">
+          Roll Time
+          <span><strong id="dice-duration-label">1.5</strong>s</span>
+          <input id="dice-duration" type="range" min="0.5" max="5" step="0.1" value="1.5" />
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Dice
+          <input id="dice-count" type="number" min="1" max="10" value="1" />
+        </label>
+        <label>
+          Sides
+          <select id="dice-sides">
+            <option value="4">4 sides</option>
+            <option value="6" selected>6 sides</option>
+            <option value="8">8 sides</option>
+            <option value="10">10 sides</option>
+            <option value="12">12 sides</option>
+            <option value="20">20 sides</option>
+            <option value="100">100 sides</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="result-card dice-stage" aria-live="polite">
+        <div class="dice-cube" id="dice-cube">
+          <div class="dice-face" id="dice-face" data-value="1"></div>
+        </div>
+      </div>
+
+      <p class="big-label" id="dice-result">Ready</p>
+      <p class="mini-result" id="dice-total"></p>
+      <button class="primary-btn" id="roll-dice">Roll Dice</button>
+    </section>
+
+    <section class="panel" id="number-panel">
+      <div class="panel-head">
+        <h2>Random Number</h2>
+        <label class="duration-control">
+          Decide Time
+          <span><strong id="number-duration-label">1.5</strong>s</span>
+          <input id="number-duration" type="range" min="0.5" max="5" step="0.1" value="1.5" />
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Minimum
+          <input id="min-number" type="number" value="1" />
+        </label>
+        <label>
+          Maximum
+          <input id="max-number" type="number" value="100" />
+        </label>
+      </div>
+      <div class="result-card text-result number-machine" id="number-result" aria-live="polite">#</div>
+      <p class="big-label small-status" id="number-status">Ready</p>
+      <button class="primary-btn" id="pick-number">Generate Number</button>
+      <p class="error" id="number-error"></p>
+    </section>
+
+    <section class="panel" id="picker-panel">
+      <div class="panel-head">
+        <h2>Random Picker</h2>
+        <label class="duration-control">
+          Decide Time
+          <span><strong id="picker-duration-label">1.8</strong>s</span>
+          <input id="picker-duration" type="range" min="0.5" max="5" step="0.1" value="1.8" />
+        </label>
+      </div>
+
+      <label class="wide-label">
+        Items
+        <textarea id="picker-items" rows="7" placeholder="Type one item per line&#10;Example:&#10;Red&#10;Blue&#10;Green"></textarea>
+      </label>
+      <div class="result-card text-result picker-machine" id="picker-result" aria-live="polite">Pick one</div>
+      <p class="big-label small-status" id="picker-status">Ready</p>
+      <button class="primary-btn" id="pick-item">Pick Item</button>
+      <p class="error" id="picker-error"></p>
+    </section>
+
+    <section class="history-wrap">
+      <div class="history-head">
+        <h2>History</h2>
+        <button class="ghost-btn" id="clear-history">Clear</button>
+      </div>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
